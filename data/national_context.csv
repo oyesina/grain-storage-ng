@@ -1,0 +1,20 @@
+indicator,value,unit,period,source,source_url,note
+Maize production,12403300,tonnes,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,
+Maize post-harvest loss,17.5,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Modelled estimate
+Maize post-harvest loss,2174861,tonnes,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Modelled estimate
+Value of maize lost,918000000,USD (more than),2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,
+People whose annual energy needs lost maize could meet,9131146,people,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,
+Rice post-harvest loss,954142,tonnes,2020,APHLIS,https://aphlis.net/en/data/tables/overview/NG/all-crops/2020,11.7% of 8171770 t
+Sorghum post-harvest loss,812218,tonnes,2020,APHLIS,https://aphlis.net/en/data/tables/overview/NG/all-crops/2020,12.3% of 6590600 t
+Millet post-harvest loss,186345,tonnes,2020,APHLIS,https://aphlis.net/en/data/tables/overview/NG/all-crops/2020,9.8% of 1905430 t
+Maize loss: harvesting and field drying,6.42,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Stage profile
+Maize loss: further drying,4.0,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Stage profile
+Maize loss: threshing and shelling,1.32,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Stage profile
+Maize loss: transport from field,2.37,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Stage profile
+Maize loss: household-level storage,4.72,percent,2020,APHLIS,https://www.aphlis.net/en/data/tables/overview/NG/maize/2020,Stage profile
+People in Crisis or worse (CH Phase 3-5),36289939,people,Jun-Aug 2026 (projected),Cadre Harmonisé fiche (2 Jul 2026),https://agrhymet.cilss.int/wp-content/uploads/2026/07/CH-FICHE-COMMUNICATION-JUIN-2026_english.pdf,16.7% of 217933705 analysed
+People in Emergency (CH Phase 4),2072109,people,Jun-Aug 2026 (projected),Cadre Harmonisé fiche (2 Jul 2026),https://agrhymet.cilss.int/wp-content/uploads/2026/07/CH-FICHE-COMMUNICATION-JUIN-2026_english.pdf,
+People in Catastrophe (CH Phase 5),10277,people,Jun-Aug 2026 (projected),Cadre Harmonisé fiche (2 Jul 2026),https://agrhymet.cilss.int/wp-content/uploads/2026/07/CH-FICHE-COMMUNICATION-JUIN-2026_english.pdf,Borno State
+People in Crisis or worse (CH Phase 3-5),27200000,people (approx.),Oct-Dec 2025 (current),Cadre Harmonisé snapshot (Oct/Nov 2025),https://agrhymet.cilss.int/wp-content/uploads/2025/10/snapshop_Nigeria_nov25.pdf,27 states + FCT
+Farmers' post-harvest loss (minister's statement),30-40,percent,Apr 2026,Nairametrics (23 Apr 2026),https://nairametrics.com/2026/04/23/fg-reducing-post-harvest-loss-by-10-can-boost-food-availability/,Senator Abdullahi Aliyu
+Post-harvest loss range (NSPRI),20-50,percent,Jun 2024,Gazette Nigeria / NAN (9 Jun 2024),https://gazettengr.com/institute-seeks-multi-stakeholder-collaboration-to-curb-post-harvest-losses/,Depends on crop

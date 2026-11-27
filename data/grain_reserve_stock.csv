@@ -1,0 +1,9 @@
+date,stock_tonnes,stock_qualifier,capacity_tonnes_quoted,source,source_url,note
+2009,85000,peak,,Onyekwena / DAI working paper for the European Commission (Mar 2019),https://capacity4dev.europa.eu/media/90210/download/b735441f-e655-4845-9754-389fd7006afd_en,Peak stock
+2014,6000,low,1336000,Onyekwena / DAI working paper for the European Commission (Mar 2019),https://capacity4dev.europa.eu/media/90210/download/b735441f-e655-4845-9754-389fd7006afd_en,Capacity from the paper's Table 3 (its text says 1136000 - internal conflict)
+2017 (approx.),8000,reported,1000000,Nigerian Tribune (undated; about early 2017),https://tribuneonlineng.com/empty-silos-nigerias-total-grains-reserve-will-consumed-two-weeks-experts-says/amp/,Article undated; '23 locations' with 1 million t capacity
+2021,109657,ministry figure,1300000,Daily Trust (24 Jul 2023),https://dailytrust.com/amid-shrinking-reserves-concerns-mount-over-tinubus-directives-on-grains/,Ministry says stock raised to this level in 2021
+2022-05,100000,report figure,1336000,ThisDay (8 Mar 2024) citing 2023 FMARD/AGRA report,https://thisdaylive.com/index.php/2024/03/08/state-of-nigerias-food-reserves,Conflicts with Daily Trust's 2021/2022 figures
+2022-12,219900,ministry figure,1300000,Daily Trust (24 Jul 2023),https://dailytrust.com/amid-shrinking-reserves-concerns-mount-over-tinubus-directives-on-grains/,End of 2022
+2023-07,150000,below (upper bound),1300000,Daily Trust (24 Jul 2023),https://dailytrust.com/amid-shrinking-reserves-concerns-mount-over-tinubus-directives-on-grains/,'Below 150000 tons' per unnamed sources
+2024-02,42000,release ordered,,Nairametrics (8 Feb 2024),https://nairametrics.com/2024/02/08/food-crisis-tinubu-directs-immediate-release-of-42000-metric-tons-of-grains-from-reserves/,Emergency release from reserves - not a stock level
