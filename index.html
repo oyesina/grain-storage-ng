@@ -77,27 +77,46 @@ footer li{margin:6px 0}
 @media(min-width:760px){.stage{aspect-ratio:16/9}}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .stage .unit{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:3px 8px;border-radius:6px}
-.stage .replay{position:absolute;right:10px;bottom:8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:600 14px Inter,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
-.sr-summary{font-size:14px;color:var(--muted);margin:4px 0 0}
+.splash{position:fixed;inset:0;z-index:50;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;padding:16px 16px 20px;gap:8px;transition:opacity .5s, visibility .5s}
+.splash.gone{opacity:0;visibility:hidden}
+.splash-top{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:center}
+.splash-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.skip{border:1px solid var(--line);background:#fff;color:var(--navy);font:600 14px Inter,sans-serif;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.splash-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,5vw,40px);text-align:center;margin:0}
+.splash .stage{flex:1;width:100%;max-width:1080px;margin:0;aspect-ratio:auto;max-height:none;min-height:0}
+.splash-sum{max-width:640px;text-align:center;font-size:15px;color:var(--muted);margin:0}
+.splash-sum b{color:var(--red)}
+.enter{border:0;border-radius:999px;background:var(--navy);color:#fff;font:600 16px Inter,sans-serif;padding:14px 26px;min-height:48px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .4s, transform .4s}
+.enter.show{opacity:1;transform:none}
+body.locked{overflow:hidden}
+.intro-link{margin-top:14px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;font:600 13px Inter,sans-serif;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-top">
+    <div class="splash-kicker">Data Appreciation</div>
+    <button class="skip" id="skip" type="button">Skip</button>
+  </div>
+  <h2 class="splash-title" id="splash-title">Where does Nigeria's harvest go?</h2>
+  <div class="stage" id="stage" role="img" aria-label="A sack holding 29.1 million tonnes of grain; 4.1 million tonnes, about 14 percent, drain out of it after harvest.">
+    <canvas id="wow"></canvas>
+    <span class="unit">Each dot = 20,000 tonnes</span>
+  </div>
+  <p class="splash-sum">29.1 million tonnes of maize, rice, sorghum and millet harvested in 2020. <b>4.1 million tonnes (14.2%)</b> lost after harvest. Estimates from APHLIS.</p>
+  <button class="enter" id="enter" type="button">See where it leaks →</button>
+</div>
 <header>
   <div class="wrap">
     <div class="kicker">Data Appreciation · Agriculture &amp; Food Security</div>
     <h1>Nigeria's Leaking Granary</h1>
     <p class="dek">Every year, millions of tonnes of grain are grown, harvested, and then lost before anyone eats them. Here is where it leaks, state by state, and how full the national reserve really is.</p>
+    <button class="intro-link" id="replay" type="button">↻ Replay the intro</button>
     <p class="series">This page is part of a series on Data Appreciation—helping ordinary people understand why data matters in everyday life, public policy, and social development.</p>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="stage" id="stage" role="img" aria-label="A sack holding 29.1 million tonnes of grain; 4.1 million tonnes, about 14 percent, drain out of it after harvest.">
-    <canvas id="wow"></canvas>
-    <span class="unit">Each dot = 20,000 tonnes</span>
-    <button class="replay" id="replay" type="button">Replay</button>
-  </div>
-  <p class="sr-summary">In numbers: 29.1 million tonnes of maize, rice, sorghum and millet harvested in 2020; 4.1 million tonnes (14.2%) lost after harvest. Estimates from APHLIS.</p>
   <div class="stats" style="margin-top:22px">
     <div class="stat red"><b id="s-total">–</b><span>tonnes of maize, rice, sorghum and millet lost after harvest in 2020 (estimate)</span></div>
     <div class="stat"><b>17.5%</b><span>of Nigeria's 2020 maize harvest lost, about 2.17 million tonnes</span></div>
@@ -348,10 +367,18 @@ function dpr(){return Math.min(window.devicePixelRatio||1,2);}
 function loop(now){
   if(!running||!visible) return;
   const p=Math.min((now-t0)/5000,1); drawFrame(ease(p));
-  if(p<1) requestAnimationFrame(loop); else running=false;
+  if(p<1) requestAnimationFrame(loop); else { running=false; showEnter(); }
 }
-function play(){ fit(); if(REDUCED){ drawFrame(1); return; } running=true; t0=performance.now(); requestAnimationFrame(loop); }
-document.getElementById('replay').onclick=play;
+function play(){ fit(); if(REDUCED){ drawFrame(1); showEnter(); return; } running=true; t0=performance.now(); requestAnimationFrame(loop); }
+const splash=document.getElementById('splash'), enterBtn=document.getElementById('enter');
+function showEnter(){ enterBtn.classList.add('show'); enterBtn.focus({preventScroll:true}); }
+function openSplash(){ splash.classList.remove('gone'); document.body.classList.add('locked'); enterBtn.classList.remove('show'); window.__geo=null; requestAnimationFrame(play); }
+function closeSplash(){ running=false; splash.classList.add('gone'); document.body.classList.remove('locked'); }
+document.getElementById('enter').onclick=closeSplash;
+document.getElementById('skip').onclick=closeSplash;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !splash.classList.contains('gone')) closeSplash(); });
+document.getElementById('replay').onclick=openSplash;
+document.body.classList.add('locked');
 window.addEventListener('resize',()=>{ fit(); if(!running) drawFrame(1); });
 play();
 </script>
